@@ -1,17 +1,14 @@
 name: Sync
 
-# Picks up new releases of alm, tuck and pr-dashboard. Runs every hour, or by hand
-# (Actions → Sync → Run workflow), or when a project's release sends a
-# repository_dispatch event of type "sync".
+# A fallback, run by hand (Actions → Sync → Run workflow). Each project's release
+# workflow publishes its own formula or cask here; this rebuilds them all from the
+# latest releases if one of those pushes failed.
 on:
-  schedule:
-    - cron: "17 * * * *"
   workflow_dispatch:
-  repository_dispatch:
-    types: [sync]
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: sync
@@ -34,8 +31,8 @@ jobs:
           changed=$(git diff --name-only | xargs -n1 basename | sed 's/\.rb$//' | paste -sd, - | sed 's/,/, /g')
           git commit -am "chore: update $changed"
           git push
+      # Pushes made with GITHUB_TOKEN don't start other workflows, so start Test here.
       - name: Test the updated tap
-        if: success()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh workflow run test.yml --ref main || true

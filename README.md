@@ -27,8 +27,7 @@ Your aliases (`~/.config/alm`) and clips (`~/Library/Application Support/Tuck`) 
 
 ## How it stays up to date
 
-- alm and tuck write their formula and cask in their own release workflows. The [Sync](.github/workflows/sync.yml) workflow copies them here every hour.
-- pr-dashboard has no packaging of its own, so Sync writes its formula from the latest release.
+- Each project's release workflow publishes its own formula or cask here (`scripts/publish.sh`), using a deploy key that can write only to this repo. The secret is `TAP_DEPLOY_KEY` in alm, tuck and pr-dashboard.
+- alm and tuck also keep a copy in their own repos, for the older per-project taps. pr-dashboard's formula comes from its `scripts/brew-formula.sh`.
 - [Test](.github/workflows/test.yml) runs `brew style` and installs everything on macOS after each change.
-
-Run a sync by hand with `scripts/sync.sh` (or `scripts/sync.sh alm`), or from Actions → Sync → Run workflow.
+- If a release couldn't publish, run Actions → [Sync](.github/workflows/sync.yml) → Run workflow (or `scripts/sync.sh` locally) to rebuild everything from the latest releases.
