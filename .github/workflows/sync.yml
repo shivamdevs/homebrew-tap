@@ -1,0 +1,41 @@
+name: Sync
+
+# Picks up new releases of alm, tuck and pr-dashboard. Runs every hour, or by hand
+# (Actions → Sync → Run workflow), or when a project's release sends a
+# repository_dispatch event of type "sync".
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [sync]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Update formulas and casks
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: scripts/sync.sh
+      - name: Commit changes
+        run: |
+          git diff --quiet && { echo "nothing new"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          changed=$(git diff --name-only | xargs -n1 basename | sed 's/\.rb$//' | paste -sd, - | sed 's/,/, /g')
+          git commit -am "chore: update $changed"
+          git push
+      - name: Test the updated tap
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run test.yml --ref main || true
