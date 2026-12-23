@@ -3,7 +3,7 @@
 # couldn't publish here (each project's release workflow normally does that itself).
 #
 #   scripts/sync.sh          update everything
-#   scripts/sync.sh alm      update one (alm, tuck, pr-dashboard)
+#   scripts/sync.sh tuck     update one (tuck, pr-dashboard)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -52,10 +52,9 @@ pr_dashboard()
 }
 
 want=${1:-all}
-case "${want}" in all | alm) copy alm Formula/alm.rb Formula/alm.rb ;; esac
 case "${want}" in all | tuck) copy tuck Casks/tuck.rb Casks/tuck.rb ;; esac
 case "${want}" in all | pr-dashboard) pr_dashboard ;; esac
-case "${want}" in all | alm | tuck | pr-dashboard) ;; *)
+case "${want}" in all | tuck | pr-dashboard) ;; *)
   echo "sync: unknown package '${want}'" >&2; exit 1
   ;;
 esac

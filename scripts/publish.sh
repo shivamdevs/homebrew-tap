@@ -3,7 +3,7 @@
 # tap with its deploy key and runs this from the clone:
 #
 #   "$tap/scripts/publish.sh" FILE DEST "message"
-#   "$tap/scripts/publish.sh" Formula/alm.rb Formula/alm.rb "alm v0.8.0"
+#   "$tap/scripts/publish.sh" Casks/tuck.rb Casks/tuck.rb "tuck v1.0.0"
 set -euo pipefail
 src=$(cd "$(dirname "$1")" && pwd)/$(basename "$1")
 dest=$2

@@ -22,8 +22,6 @@ jobs:
           brew trust shivamdevs/tap
       - name: Style
         run: brew style Formula/*.rb Casks/*.rb
-      - name: alm
-        run: brew install shivamdevs/tap/alm && brew test shivamdevs/tap/alm
       - name: pr-dashboard
         run: brew install shivamdevs/tap/pr-dashboard && brew test shivamdevs/tap/pr-dashboard
       - name: tuck
