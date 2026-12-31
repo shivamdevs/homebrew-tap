@@ -5,8 +5,8 @@
 class PrDashboard < Formula
   desc "Local dashboard of your GitHub pull requests across every account"
   homepage "https://github.com/shivamdevs/pr-dashboard"
-  url "https://github.com/shivamdevs/pr-dashboard/archive/refs/tags/v0.6.0.tar.gz"
-  sha256 "8ff98053e0b07dbc777fc7061b9fb05115e8bf7d61e86eb8520a78e6a1ab3a82"
+  url "https://github.com/shivamdevs/pr-dashboard/archive/refs/tags/v0.7.0.tar.gz"
+  sha256 "aa929f1744116c9f6c96a960e75591ce7201d36a03c797a032a9a64102941acf"
 
   depends_on "bun"
 
